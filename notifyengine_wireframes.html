@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>NotifyEngine — Wireframes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --p:#1564E9;--p-dark:#0047AB;--p-soft:#EEF0FF;--p-border:#BBCEFB;
+  --bg:#F8F9FC;--surface:#FFFFFF;--surface2:#F2F4FA;
+  --text:#44474E;--text2:#6B6F7A;--text3:#9EA3B0;
+  --border:#C4C6D0;--border-soft:#E2E4EC;
+  --ok:#1A7F4B;--ok-bg:#E6F4ED;
+  --warn:#7A5200;--warn-bg:#FEF7E0;
+  --err:#B3261E;--err-bg:#FDECEA;
+  --info-bg:#E8F0FE;--info-text:#1564E9;
+  --r:8px;--rl:12px;
+  --sidebar:220px;--topbar:52px;
+}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;color:var(--text);background:#E8EAF0;}
+.app{display:flex;height:100vh;width:100%;max-width:1100px;margin:0 auto;background:var(--bg);box-shadow:0 0 0 1px rgba(0,0,0,.08);}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);min-width:var(--sidebar);background:var(--surface);border-right:1px solid var(--border-soft);display:flex;flex-direction:column;overflow-y:auto;}
+.sb-logo{display:flex;align-items:center;gap:9px;padding:16px 14px;border-bottom:1px solid var(--border-soft);}
+.sb-logo-icon{width:28px;height:28px;background:var(--p);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sb-logo-icon svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;}
+.sb-logo-name{font-size:13px;font-weight:700;color:var(--text);letter-spacing:-.01em;}
+.sb-group{padding:14px 10px 2px;font-size:10px;font-weight:700;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;}
+.sb-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r);cursor:pointer;color:var(--text2);font-size:12.5px;margin:1px 6px;transition:background .12s,color .12s;user-select:none;}
+.sb-item:hover{background:var(--bg);}
+.sb-item.active{background:var(--p-soft);color:var(--p);font-weight:600;}
+.sb-item svg{width:14px;height:14px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75;}
+.sb-item.active svg{opacity:1;}
+.sb-sub{margin-left:6px;}
+.sb-sub .sb-item{font-size:12px;padding:5px 10px;margin:0px 6px;}
+.sb-sub .sb-item.active{background:var(--p-soft);color:var(--p);}
+.step-indicator{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 32px;font-size:11px;color:var(--text3);margin:0 6px;}
+.step-indicator.done{color:var(--ok);}
+.step-indicator.active{color:var(--p);font-weight:600;}
+.step-dot{width:6px;height:6px;border-radius:50%;background:var(--border);flex-shrink:0;}
+.step-indicator.done .step-dot{background:var(--ok);}
+.step-indicator.active .step-dot{background:var(--p);}
+.sb-bottom{margin-top:auto;padding:10px 6px;border-top:1px solid var(--border-soft);}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border-soft);padding:0 20px;height:var(--topbar);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.topbar-left{display:flex;align-items:center;gap:8px;}
+.page-title{font-size:14px;font-weight:700;color:var(--text);}
+.divider{width:1px;height:14px;background:var(--border-soft);}
+.breadcrumb{font-size:12px;color:var(--text3);}
+.breadcrumb b{color:var(--p);font-weight:500;}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.tenant-pill{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);font-size:11.5px;color:var(--text2);}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--ok);}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--p-soft);color:var(--p);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.content{flex:1;overflow-y:auto;padding:20px;}
+
+/* SHARED */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:var(--r);font-size:12.5px;font-weight:500;cursor:pointer;border:none;outline:none;transition:opacity .15s,background .12s;}
+.btn-primary{background:var(--p);color:#fff;}
+.btn-primary:hover{background:var(--p-dark);}
+.btn-outline{background:transparent;color:var(--text2);border:1px solid var(--border);}
+.btn-outline:hover{background:var(--bg);}
+.btn-danger{background:transparent;color:var(--err);border:1px solid #F7C1C1;}
+.btn-danger:hover{background:var(--err-bg);}
+.btn-sm{padding:4px 10px;font-size:11.5px;}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;}
+.badge-ok{background:var(--ok-bg);color:var(--ok);}
+.badge-err{background:var(--err-bg);color:var(--err);}
+.badge-warn{background:var(--warn-bg);color:var(--warn);}
+.badge-info{background:var(--info-bg);color:var(--info-text);}
+.badge-gray{background:var(--surface2);color:var(--text3);border:1px solid var(--border-soft);}
+.card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--rl);padding:16px;}
+.card-sm{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--r);padding:12px 14px;}
+.section-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.section-title{font-size:13.5px;font-weight:700;color:var(--text);}
+.section-sub{font-size:11.5px;color:var(--text3);margin-top:2px;}
+.form-label{display:block;font-size:11.5px;font-weight:600;color:var(--text2);margin-bottom:4px;}
+.form-input{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:var(--r);font-size:12.5px;color:var(--text);background:var(--surface);outline:none;}
+.form-input:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(21,100,233,.1);}
+.form-select{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:var(--r);font-size:12.5px;color:var(--text);background:var(--surface);}
+.form-textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:var(--r);font-size:12px;color:var(--text);background:var(--surface);font-family:monospace;line-height:1.5;resize:vertical;}
+.form-hint{font-size:11px;color:var(--text3);margin-top:3px;}
+.form-group{margin-bottom:13px;}
+.form-row{display:grid;gap:10px;}
+.form-row-2{grid-template-columns:1fr 1fr;}
+.form-row-3{grid-template-columns:1fr 1fr 1fr;}
+.divider-h{height:1px;background:var(--border-soft);margin:14px 0;}
+.table-wrap{border:1px solid var(--border-soft);border-radius:var(--rl);overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--surface2);font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border-soft);}
+td{padding:9px 12px;border-bottom:1px solid var(--border-soft);font-size:12.5px;color:var(--text2);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg);}
+td.primary{color:var(--text);font-weight:500;}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.stat-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--r);padding:12px 14px;}
+.stat-label{font-size:11px;color:var(--text3);margin-bottom:4px;}
+.stat-val{font-size:22px;font-weight:700;color:var(--text);}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:2px;}
+.stat-val.ok{color:var(--ok);}
+.stat-val.err{color:var(--err);}
+.progress-bar{height:6px;background:var(--border-soft);border-radius:3px;overflow:hidden;margin:6px 0;}
+.progress-fill{height:100%;background:var(--p);border-radius:3px;}
+.steps-track{display:flex;gap:6px;margin:10px 0;}
+.step-pill{flex:1;padding:6px 10px;border-radius:20px;font-size:11.5px;font-weight:500;text-align:center;border:1px solid var(--border-soft);color:var(--text3);background:var(--surface);}
+.step-pill.done{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bg);}
+.step-pill.active{background:var(--p-soft);color:var(--p);border-color:var(--p-border);}
+.icon-btn{width:26px;height:26px;border-radius:6px;border:1px solid var(--border-soft);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text3);}
+.icon-btn:hover{background:var(--bg);color:var(--text);}
+.icon-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.row-actions{display:flex;gap:4px;}
+.empty{padding:32px;text-align:center;color:var(--text3);}
+.wizard-steps{display:flex;align-items:center;gap:0;margin-bottom:20px;}
+.wz-step{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text3);}
+.wz-num{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.wz-step.done .wz-num{background:var(--ok);border-color:var(--ok);color:#fff;}
+.wz-step.active .wz-num{background:var(--p);border-color:var(--p);color:#fff;}
+.wz-step.active{color:var(--text);font-weight:600;}
+.wz-line{flex:1;height:1.5px;background:var(--border-soft);margin:0 8px;}
+.wz-line.done{background:var(--ok);}
+.upload-zone{border:1.5px dashed var(--border);border-radius:var(--rl);padding:28px;text-align:center;background:var(--bg);cursor:pointer;}
+.upload-zone:hover{border-color:var(--p);background:var(--p-soft);}
+.upload-icon{width:36px;height:36px;border-radius:10px;background:var(--surface);border:1px solid var(--border-soft);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;}
+.upload-icon svg{width:18px;height:18px;stroke:var(--p);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.error-box{background:var(--err-bg);border:1px solid #F7C1C1;border-radius:var(--r);padding:10px 14px;margin-bottom:12px;}
+.error-box-title{font-size:12.5px;font-weight:700;color:var(--err);margin-bottom:4px;}
+.error-line{font-size:11.5px;color:#7A1A15;margin:2px 0;}
+.info-box{background:var(--info-bg);border:1px solid var(--p-border);border-radius:var(--r);padding:10px 14px;}
+.info-box-text{font-size:12px;color:var(--p-dark);}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:11px;background:var(--surface2);border:1px solid var(--border-soft);color:var(--text2);margin:2px;}
+.schema-box{background:var(--surface2);border:1px solid var(--border-soft);border-radius:var(--r);padding:10px 12px;font-size:11.5px;font-family:monospace;color:var(--text2);line-height:1.7;margin-top:6px;}
+.screen{display:none;}
+.screen.active{display:flex;flex-direction:column;height:100%;}
+
+/* CONFIG STEPPER in sidebar */
+.config-step-item{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--r);cursor:pointer;margin:1px 6px;font-size:12px;color:var(--text2);transition:background .12s;}
+.config-step-item:hover{background:var(--bg);}
+.config-step-item.active{background:var(--p-soft);color:var(--p);font-weight:600;}
+.config-step-item.done{color:var(--ok);}
+.config-step-num{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;color:var(--text3);}
+.config-step-item.active .config-step-num{background:var(--p);border-color:var(--p);color:#fff;}
+.config-step-item.done .config-step-num{background:var(--ok);border-color:var(--ok);color:#fff;}
+.config-connector{width:1px;height:10px;background:var(--border-soft);margin:0 0 0 23px;}
+.toggle-switch{position:relative;width:34px;height:19px;flex-shrink:0;}
+.toggle-switch input{opacity:0;width:0;height:0;position:absolute;}
+.toggle-track{position:absolute;inset:0;background:var(--border);border-radius:19px;transition:background .2s;cursor:pointer;}
+.toggle-track.on{background:var(--p);}
+.toggle-thumb{position:absolute;top:2.5px;left:2.5px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s;}
+.toggle-thumb.on{transform:translateX(15px);}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon">
+      <svg viewBox="0 0 15 15"><path d="M2 4h11M2 8h7M2 12h9"/></svg>
+    </div>
+    <span class="sb-logo-name">NotifyEngine</span>
+  </div>
+
+  <div class="sb-group">Principal</div>
+  <div class="sb-item" onclick="go('dashboard')">
+    <svg viewBox="0 0 14 14"><rect x="1" y="1" width="5" height="5" rx="1"/><rect x="8" y="1" width="5" height="5" rx="1"/><rect x="1" y="8" width="5" height="5" rx="1"/><rect x="8" y="8" width="5" height="5" rx="1"/></svg>
+    Dashboard
+  </div>
+  <div class="sb-item" onclick="go('ejecuciones')">
+    <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M5.5 4.5l4 2.5-4 2.5V4.5z"/></svg>
+    Ejecuciones
+  </div>
+
+  <div class="sb-group">Configuración</div>
+  <div class="config-step-item done" id="nav-procesos" onclick="go('cfg-procesos')">
+    <div class="config-step-num">✓</div>
+    Procesos
+  </div>
+  <div class="config-connector"></div>
+  <div class="config-step-item done" id="nav-pasos" onclick="go('cfg-pasos')">
+    <div class="config-step-num">✓</div>
+    Pasos del proceso
+  </div>
+  <div class="config-connector"></div>
+  <div class="config-step-item active" id="nav-plantillas" onclick="go('cfg-plantillas')">
+    <div class="config-step-num">3</div>
+    Plantillas
+  </div>
+  <div class="config-connector"></div>
+  <div class="config-step-item" id="nav-variables" onclick="go('cfg-variables')">
+    <div class="config-step-num">4</div>
+    Variables
+  </div>
+  <div class="config-connector"></div>
+  <div class="config-step-item" id="nav-proveedores" onclick="go('cfg-proveedores')">
+    <div class="config-step-num">5</div>
+    Proveedores SMTP
+  </div>
+  <div class="config-connector"></div>
+  <div class="config-step-item" id="nav-test" onclick="go('cfg-test')">
+    <div class="config-step-num">6</div>
+    Test de envío
+  </div>
+
+  <div class="sb-group">Sistema</div>
+  <div class="sb-item" onclick="go('tenants')">
+    <svg viewBox="0 0 14 14"><circle cx="5" cy="4" r="2.5"/><path d="M1 12c0-2.21 1.79-4 4-4s4 1.79 4 4"/><path d="M10 7.5c1.66 0 3 1.34 3 3"/><circle cx="10" cy="4.5" r="1.8"/></svg>
+    Tenants
+  </div>
+  <div class="sb-item" onclick="go('sistema')">
+    <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="2"/><path d="M7 1v2M7 11v2M1 7h2M11 7h2M2.93 2.93l1.41 1.41M9.66 9.66l1.41 1.41M2.93 11.07l1.41-1.41M9.66 4.34l1.41-1.41"/></svg>
+    Configuración sistema
+  </div>
+
+  <div class="sb-bottom">
+    <div class="sb-item">
+      <svg viewBox="0 0 14 14"><circle cx="7" cy="5" r="3"/><path d="M1 13c0-3.31 2.69-6 6-6s6 2.69 6 6"/></svg>
+      Admin
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="page-title" id="page-title">Plantillas</div>
+      <div class="divider"></div>
+      <div class="breadcrumb" id="breadcrumb">Configuración <b>/ Plantillas</b></div>
+    </div>
+    <div class="topbar-right">
+      <div class="tenant-pill"><div class="tdot"></div>Municipio de Bogotá</div>
+      <div class="avatar">AD</div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: DASHBOARD ═══ -->
+  <div class="screen" id="s-dashboard">
+    <div class="content">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">Ejecuciones activas</div><div class="stat-val">3</div><div class="stat-sub">2 en progreso</div></div>
+        <div class="stat-card"><div class="stat-label">Enviados hoy</div><div class="stat-val">12,430</div><div class="stat-sub">+8% vs ayer</div></div>
+        <div class="stat-card"><div class="stat-label">Tasa de éxito</div><div class="stat-val ok">98.2%</div><div class="stat-sub">últimas 24h</div></div>
+        <div class="stat-card"><div class="stat-label">Fallidos en cola</div><div class="stat-val err">34</div><div class="stat-sub">requieren revisión</div></div>
+      </div>
+      <div class="section-hdr"><div class="section-title">Ejecuciones recientes</div><button class="btn btn-outline btn-sm">Ver todas</button></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nombre</th><th>Proceso</th><th>Destinatarios</th><th>Estado</th><th>Step</th></tr></thead>
+          <tbody>
+            <tr><td class="primary">Cobro persuasivo Jun 2025</td><td>Cobro persuasivo</td><td>15,230</td><td><span class="badge badge-info">En progreso</span></td><td>2 / 4</td></tr>
+            <tr><td class="primary">Coactivo Mayo</td><td>Cobro coactivo</td><td>4,810</td><td><span class="badge badge-ok">Completada</span></td><td>4 / 4</td></tr>
+            <tr><td class="primary">Recordatorio predial</td><td>Cobro persuasivo</td><td>8,120</td><td><span class="badge badge-gray">Pendiente</span></td><td>1 / 4</td></tr>
+            <tr><td class="primary" style="color:var(--err)">Prueba abril</td><td>Cobro coactivo</td><td>220</td><td><span class="badge badge-err">Con errores</span></td><td>2 / 4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: EJECUCIONES ═══ -->
+  <div class="screen" id="s-ejecuciones">
+    <div class="content">
+      <div class="section-hdr">
+        <div><div class="section-title">Ejecuciones</div><div class="section-sub">Historial de envíos masivos</div></div>
+        <button class="btn btn-primary" onclick="go('nueva-ejecucion')">+ Nueva ejecución</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn btn-outline btn-sm" style="background:var(--p-soft);color:var(--p);border-color:var(--p-border);">Todas</button>
+        <button class="btn btn-outline btn-sm">En progreso</button>
+        <button class="btn btn-outline btn-sm">Completadas</button>
+        <button class="btn btn-outline btn-sm">Con errores</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nombre</th><th>Proceso</th><th>Destinatarios</th><th>Progreso</th><th>Estado</th><th>Iniciada</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="primary" onclick="go('detalle-ejecucion')" style="cursor:pointer;color:var(--p);">Cobro persuasivo Jun 2025</td><td>Cobro persuasivo</td><td>15,230</td><td><div class="progress-bar" style="width:120px;"><div class="progress-fill" style="width:84%;"></div></div></td><td><span class="badge badge-info">En progreso</span></td><td>Hace 2h</td><td><div class="row-actions"><div class="icon-btn" onclick="go('detalle-ejecucion')"><svg viewBox="0 0 12 12"><path d="M1 6s2-4 5-4 5 4 5 4-2 4-5 4-5-4-5-4z"/><circle cx="6" cy="6" r="1.5"/></svg></div></div></td></tr>
+            <tr><td class="primary">Coactivo Mayo</td><td>Cobro coactivo</td><td>4,810</td><td><div class="progress-bar" style="width:120px;"><div class="progress-fill" style="width:100%;background:var(--ok);"></div></div></td><td><span class="badge badge-ok">Completada</span></td><td>Hace 3 días</td><td><div class="row-actions"><div class="icon-btn"><svg viewBox="0 0 12 12"><path d="M1 6s2-4 5-4 5 4 5 4-2 4-5 4-5-4-5-4z"/><circle cx="6" cy="6" r="1.5"/></svg></div></div></td></tr>
+            <tr><td class="primary">Recordatorio predial</td><td>Cobro persuasivo</td><td>8,120</td><td><div class="progress-bar" style="width:120px;"><div class="progress-fill" style="width:0%;"></div></div></td><td><span class="badge badge-gray">Pendiente</span></td><td>Hace 5h</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: NUEVA EJECUCIÓN ═══ -->
+  <div class="screen" id="s-nueva-ejecucion">
+    <div class="content">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+        <button class="btn btn-outline btn-sm" onclick="go('ejecuciones')">← Volver</button>
+        <div class="section-title">Nueva ejecución</div>
+      </div>
+      <div class="wizard-steps">
+        <div class="wz-step done"><div class="wz-num">✓</div><span>Proceso</span></div>
+        <div class="wz-line done"></div>
+        <div class="wz-step active"><div class="wz-num">2</div><span>Cargar datos</span></div>
+        <div class="wz-line"></div>
+        <div class="wz-step"><div class="wz-num">3</div><span>Confirmar</span></div>
+      </div>
+      <div class="card">
+        <div class="form-row form-row-2" style="margin-bottom:14px;">
+          <div class="form-group" style="margin:0"><label class="form-label">Nombre de la ejecución</label><input class="form-input" value="Cobro persuasivo Junio 2025"/></div>
+          <div class="form-group" style="margin:0"><label class="form-label">Proceso seleccionado</label><select class="form-select"><option>Cobro persuasivo (2 steps)</option><option>Cobro coactivo (1 step)</option></select></div>
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <label class="form-label" style="margin:0;">Archivo de datos Excel</label>
+            <button class="btn btn-outline btn-sm">⬇ Descargar plantilla</button>
+          </div>
+          <div class="error-box">
+            <div class="error-box-title">Se encontraron 3 errores de validación</div>
+            <div class="error-line">Fila 5 — campo "valor_deuda": valor no numérico ("N/A")</div>
+            <div class="error-line">Fila 12 — campo "email": formato inválido ("juan@")</div>
+            <div class="error-line">Fila 31 — campo "cedula": campo requerido vacío</div>
+          </div>
+          <div class="upload-zone">
+            <div class="upload-icon"><svg viewBox="0 0 18 18"><path d="M9 14V4M5 8l4-4 4 4"/><path d="M3 14h12"/></svg></div>
+            <div style="color:var(--p);font-size:12.5px;font-weight:500;margin-bottom:4px;">Seleccionar archivo Excel corregido</div>
+            <div style="font-size:11.5px;color:var(--text3);">.xlsx · máx 10 MB · hasta 100,000 filas</div>
+          </div>
+        </div>
+        <div class="info-box"><div class="info-box-text">El sistema validará cada fila contra el esquema de la plantilla antes de crear la ejecución.</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button class="btn btn-outline">← Atrás</button>
+        <div style="font-size:12px;color:var(--text3);align-self:center;">Paso 2 de 3</div>
+        <button class="btn btn-primary">Continuar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: DETALLE EJECUCIÓN ═══ -->
+  <div class="screen" id="s-detalle-ejecucion">
+    <div class="content">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="go('ejecuciones')">← Ejecuciones</button>
+          <div class="section-title">Cobro persuasivo Jun 2025</div>
+          <span class="badge badge-info">En progreso</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm">Exportar CSV</button>
+          <button class="btn btn-primary btn-sm">Avanzar step</button>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-label">Total recipients</div><div class="stat-val">15,230</div></div>
+        <div class="stat-card"><div class="stat-label">Enviados</div><div class="stat-val ok">12,840</div><div class="stat-sub">84.3%</div></div>
+        <div class="stat-card"><div class="stat-label">Pendientes</div><div class="stat-val" style="color:var(--warn);">2,356</div></div>
+        <div class="stat-card"><div class="stat-label">Fallidos</div><div class="stat-val err">34</div><div class="stat-sub">0.2%</div></div>
+      </div>
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div class="section-title" style="font-size:12.5px;">Progreso de steps</div>
+          <div style="font-size:11.5px;color:var(--text3);">Modo: automático · delay 48h</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text2);margin-bottom:4px;">Step 2 en procesamiento <span style="float:right;font-weight:700;color:var(--p);">84%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:84%;"></div></div>
+        <div class="steps-track">
+          <div class="step-pill done">1 · Aviso inicial</div>
+          <div class="step-pill active">2 · Recordatorio 1</div>
+          <div class="step-pill">3 · Recordatorio 2</div>
+          <div class="step-pill">4 · Cierre</div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" style="background:var(--text);color:#fff;border-color:var(--text);">Todos (15,230)</button>
+          <button class="btn btn-outline btn-sm">Enviados (12,840)</button>
+          <button class="btn btn-outline btn-sm">Pendientes (2,356)</button>
+          <button class="btn btn-outline btn-sm" style="color:var(--err);border-color:#F7C1C1;">Fallidos (34)</button>
+        </div>
+        <table style="width:100%;">
+          <thead><tr><th>Email</th><th>Nombre</th><th>Step</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>juan.perez@gmail.com</td><td class="primary">Juan Pérez</td><td>2</td><td><span class="badge badge-ok">Enviado</span></td></tr>
+            <tr><td>maria.lopez@outlook.com</td><td class="primary">María López</td><td>2</td><td><span class="badge badge-info">Procesando</span></td></tr>
+            <tr><td>carlos.r@empresa.co</td><td class="primary">Carlos Ruiz</td><td>2</td><td><span class="badge badge-gray">Pendiente</span></td></tr>
+            <tr><td style="color:var(--err);">bad-email@</td><td class="primary">Andrés Mora</td><td>2</td><td><span class="badge badge-err">Fallido</span></td></tr>
+            <tr><td>luz.m@correo.gov.co</td><td class="primary">Luz Marina</td><td>2</td><td><span class="badge badge-ok">Enviado</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: CFG - PROCESOS ═══ -->
+  <div class="screen" id="s-cfg-procesos">
+    <div class="content">
+      <div class="section-hdr">
+        <div><div class="section-title">Paso 1 — Definir procesos</div><div class="section-sub">Define los tipos de proceso de notificación disponibles</div></div>
+        <button class="btn btn-primary btn-sm">+ Nuevo proceso</button>
+      </div>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead><tr><th>Nombre</th><th>Código</th><th>Pasos</th><th>Ejecuciones</th><th>Estado</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="primary">Cobro persuasivo</td><td style="font-family:monospace;font-size:11.5px;">COBRO_PERSUASIVO</td><td>2</td><td>14</td><td><span class="badge badge-ok">Activo</span></td><td><div class="row-actions"><div class="icon-btn"><svg viewBox="0 0 12 12"><path d="M1 8.5V11h2.5l6-6L7 2.5l-6 6zM10.5 3a1 1 0 000-1.41L9.41 0.5a1 1 0 00-1.41 0L7 2.5 9.5 5 10.5 3z"/></svg></div><div class="icon-btn"><svg viewBox="0 0 12 12"><polyline points="1,2.5 11,2.5"/><path d="M9.5 2.5v7.5a1 1 0 01-1 1h-5a1 1 0 01-1-1V2.5"/><path d="M4 2.5V1.5a1 1 0 011-1h2a1 1 0 011 1v1"/></svg></div></div></td></tr>
+            <tr><td class="primary">Cobro coactivo</td><td style="font-family:monospace;font-size:11.5px;">COBRO_COACTIVO</td><td>1</td><td>6</td><td><span class="badge badge-ok">Activo</span></td><td><div class="row-actions"><div class="icon-btn"><svg viewBox="0 0 12 12"><path d="M1 8.5V11h2.5l6-6L7 2.5l-6 6z"/></svg></div><div class="icon-btn"><svg viewBox="0 0 12 12"><polyline points="1,2.5 11,2.5"/><path d="M9.5 2.5v7.5a1 1 0 01-1 1h-5a1 1 0 01-1-1V2.5"/></svg></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="border-left:3px solid var(--p);border-radius:0 var(--r) var(--r) 0;">
+        <div class="section-title" style="font-size:12.5px;margin-bottom:12px;">Nuevo proceso</div>
+        <div class="form-row form-row-2" style="margin-bottom:10px;">
+          <div class="form-group" style="margin:0;"><label class="form-label">Nombre</label><input class="form-input" placeholder="ej. Cobro persuasivo"/></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Código único</label><input class="form-input" placeholder="ej. COBRO_PERSUASIVO" style="font-family:monospace;"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Descripción</label><input class="form-input" placeholder="Descripción del proceso..."/></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn btn-outline btn-sm">Cancelar</button>
+          <button class="btn btn-primary btn-sm" onclick="go('cfg-pasos')">Guardar y continuar →</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+        <button class="btn btn-primary" onclick="go('cfg-pasos')">Continuar a Pasos →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: CFG - PASOS ═══ -->
+  <div class="screen" id="s-cfg-pasos">
+    <div class="content">
+      <div class="section-hdr">
+        <div><div class="section-title">Paso 2 — Pasos del proceso</div><div class="section-sub">Define el orden, delays y modo de avance para cada proceso</div></div>
+        <select class="form-select" style="width:auto;font-size:12px;">
+          <option>Cobro persuasivo</option><option>Cobro coactivo</option>
+        </select>
+      </div>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead><tr><th>#</th><th>Nombre del paso</th><th>Delay</th><th>Modo</th><th>Plantilla asignada</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div style="width:22px;height:22px;border-radius:50%;background:var(--p-soft);color:var(--p);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;">1</div></td><td class="primary">Aviso inicial</td><td>Inmediato</td><td><span class="badge badge-info">AUTO</span></td><td style="color:var(--text3);font-size:12px;">Sin asignar</td><td><div class="row-actions"><div class="icon-btn"><svg viewBox="0 0 12 12"><path d="M1 8.5V11h2.5l6-6L7 2.5l-6 6z"/></svg></div><div class="icon-btn"><svg viewBox="0 0 12 12"><polyline points="1,2.5 11,2.5"/><path d="M9.5 2.5v7.5a1 1 0 01-1 1h-5a1 1 0 01-1-1V2.5"/></svg></div></div></td></tr>
+            <tr><td><div style="width:22px;height:22px;border-radius:50%;background:var(--p-soft);color:var(--p);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;">2</div></td><td class="primary">Primer recordatorio</td><td>72h después</td><td><span class="badge badge-info">AUTO</span></td><td style="color:var(--text3);font-size:12px;">Sin asignar</td><td><div class="row-actions"><div class="icon-btn"><svg viewBox="0 0 12 12"><path d="M1 8.5V11h2.5l6-6L7 2.5l-6 6z"/></svg></div><div class="icon-btn"><svg viewBox="0 0 12 12"><polyline points="1,2.5 11,2.5"/><path d="M9.5 2.5v7.5a1 1 0 01-1 1h-5a1 1 0 01-1-1V2.5"/></svg></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="border-left:3px solid var(--p);border-radius:0 var(--r) var(--r) 0;margin-bottom:14px;">
+        <div class="section-title" style="font-size:12.5px;margin-bottom:12px;">Agregar paso</div>
+        <div class="form-row form-row-3" style="margin-bottom:10px;">
+          <div class="form-group" style="margin:0;"><label class="form-label">Nombre del paso</label><input class="form-input" placeholder="ej. Aviso inicial"/></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Delay (horas)</label><input class="form-input" type="number" placeholder="0"/><div class="form-hint">0 = inmediato</div></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Modo de avance</label><select class="form-select"><option>AUTO</option><option>MANUAL</option></select></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn btn-outline btn-sm">Cancelar</button>
+          <button class="btn btn-primary btn-sm">Guardar paso</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button class="btn btn-outline btn-sm" onclick="go('cfg-procesos')">← Volver a Procesos</button>
+        <button class="btn btn-primary" onclick="go('cfg-plantillas')">Continuar a Plantillas →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: CFG - PLANTILLAS ═══ -->
+  <div class="screen active" id="s-cfg-plantillas">
+    <div class="content">
+      <div class="section-hdr">
+        <div><div class="section-title">Paso 3 — Plantillas de correo</div><div class="section-sub">Diseña el HTML de cada correo y asígnalo a los pasos</div></div>
+        <button class="btn btn-primary btn-sm">+ Nueva plantilla</button>
+      </div>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead><tr><th>Nombre</th><th>Asunto patrón</th><th>Usado en</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="primary">Aviso inicial - Cobro persuasivo</td><td style="font-size:12px;font-family:monospace;">Aviso de deuda - [[${concepto}]]</td><td><span class="badge badge-info">Paso 1 · Cobro persuasivo</span></td><td><div class="row-actions"><button class="btn btn-outline btn-sm">Vista previa</button><div class="icon-btn"><svg viewBox="0 0 12 12"><path d="M1 8.5V11h2.5l6-6L7 2.5l-6 6z"/></svg></div></div></td></tr>
+            <tr><td class="primary">Primer recordatorio - Cobro persuasivo</td><td style="font-size:12px;font-family:monospace;">Recordatorio - [[${concepto}]]</td><td><span class="badge badge-info">Paso 2 · Cobro persuasivo</span></td><td><div class="row-actions"><button class="btn btn-outline btn-sm">Vista previa</button><div class="icon-btn"><svg viewBox="0 0 12 12"><path d="M1 8.5V11h2.5l6-6L7 2.5l-6 6z"/></svg></div></div></td></tr>
+            <tr><td class="primary">Mandamiento de pago - Cobro coactivo</td><td style="font-size:12px;font-family:monospace;">Mandamiento [[${numero_mandamiento}]]</td><td><span class="badge badge-warn">Paso 1 · Cobro coactivo</span></td><td><div class="row-actions"><button class="btn btn-outline btn-sm">Vista previa</button><div class="icon-btn"><svg viewBox="0 0 12 12"><path d="M1 8.5V11h2.5l6-6L7 2.5l-6 6z"/></svg></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="border-left:3px solid var(--p);border-radius:0 var(--r) var(--r) 0;margin-bottom:14px;">
+        <div class="section-title" style="font-size:12.5px;margin-bottom:12px;">Nueva plantilla</div>
+        <div class="form-row form-row-2" style="margin-bottom:10px;">
+          <div class="form-group" style="margin:0;"><label class="form-label">Nombre</label><input class="form-input" placeholder="ej. Aviso inicial - Cobro persuasivo"/></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Asunto patrón</label><input class="form-input" placeholder="Aviso de deuda - [[${concepto}]]" style="font-family:monospace;font-size:12px;"/></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cuerpo HTML (Thymeleaf)</label>
+          <textarea class="form-textarea" rows="5" placeholder="&lt;p&gt;Estimado(a) &lt;strong th:text=&quot;${nombre}&quot;&gt;&lt;/strong&gt;...&lt;/p&gt;"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn btn-outline btn-sm">Cancelar</button>
+          <button class="btn btn-primary btn-sm">Guardar plantilla</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button class="btn btn-outline btn-sm" onclick="go('cfg-pasos')">← Volver a Pasos</button>
+        <button class="btn btn-primary" onclick="go('cfg-variables')">Continuar a Variables →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: CFG - VARIABLES ═══ -->
+  <div class="screen" id="s-cfg-variables">
+    <div class="content">
+      <div class="section-hdr">
+        <div><div class="section-title">Paso 4 — Variables por plantilla</div><div class="section-sub">Define el variable_schema que valida el Excel de cada proceso</div></div>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div><div style="font-size:13px;font-weight:700;color:var(--text);">Aviso inicial — Cobro persuasivo</div><div style="font-size:11.5px;color:var(--text3);margin-top:2px;">7 variables definidas</div></div>
+          <button class="btn btn-outline btn-sm">Editar schema</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;">
+          <span class="tag">nombre <span style="color:var(--err);">*</span></span>
+          <span class="tag">cedula <span style="color:var(--err);">*</span></span>
+          <span class="tag">email <span style="color:var(--err);">*</span></span>
+          <span class="tag">valor_deuda <span style="color:var(--err);">*</span></span>
+          <span class="tag">concepto <span style="color:var(--err);">*</span></span>
+          <span class="tag">fecha_limite <span style="color:var(--err);">*</span></span>
+          <span class="tag">referencia_pago <span style="color:var(--err);">*</span></span>
+        </div>
+        <div class="schema-box">{"type":"object","required":["nombre","cedula","email","valor_deuda","concepto","fecha_limite","referencia_pago"],"properties":{"nombre":{"type":"string"},"valor_deuda":{"type":"number","minimum":0},"email":{"type":"string","format":"email"}...}}</div>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div><div style="font-size:13px;font-weight:700;color:var(--text);">Mandamiento de pago — Cobro coactivo</div><div style="font-size:11.5px;color:var(--text3);margin-top:2px;">9 variables definidas</div></div>
+          <button class="btn btn-outline btn-sm">Editar schema</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <span class="tag">nombre <span style="color:var(--err);">*</span></span>
+          <span class="tag">cedula <span style="color:var(--err);">*</span></span>
+          <span class="tag">email <span style="color:var(--err);">*</span></span>
+          <span class="tag">valor_deuda <span style="color:var(--err);">*</span></span>
+          <span class="tag">concepto <span style="color:var(--err);">*</span></span>
+          <span class="tag">fecha_limite <span style="color:var(--err);">*</span></span>
+          <span class="tag">referencia_pago <span style="color:var(--err);">*</span></span>
+          <span class="tag">numero_mandamiento <span style="color:var(--err);">*</span></span>
+          <span class="tag">fecha_mandamiento <span style="color:var(--err);">*</span></span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button class="btn btn-outline btn-sm" onclick="go('cfg-plantillas')">← Volver a Plantillas</button>
+        <button class="btn btn-primary" onclick="go('cfg-proveedores')">Continuar a Proveedores →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: CFG - PROVEEDORES ═══ -->
+  <div class="screen" id="s-cfg-proveedores">
+    <div class="content">
+      <div class="section-hdr">
+        <div><div class="section-title">Paso 5 — Proveedores SMTP</div><div class="section-sub">Configura el servidor de correo saliente</div></div>
+        <button class="btn btn-primary btn-sm">+ Agregar proveedor</button>
+      </div>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead><tr><th>Nombre</th><th>Host</th><th>Puerto</th><th>Usuario</th><th>Estado</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="primary">SMTP Municipal</td><td style="font-family:monospace;font-size:12px;">smtp.bogota.gov.co</td><td>587</td><td style="font-family:monospace;font-size:12px;">notificaciones@bogota.gov.co</td><td><span class="badge badge-ok">Verificado</span></td><td><div class="row-actions"><button class="btn btn-outline btn-sm">Test</button><div class="icon-btn"><svg viewBox="0 0 12 12"><path d="M1 8.5V11h2.5l6-6L7 2.5l-6 6z"/></svg></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="border-left:3px solid var(--p);border-radius:0 var(--r) var(--r) 0;margin-bottom:14px;">
+        <div class="section-title" style="font-size:12.5px;margin-bottom:12px;">Nuevo proveedor</div>
+        <div class="form-row form-row-2" style="margin-bottom:10px;">
+          <div class="form-group" style="margin:0;"><label class="form-label">Nombre</label><input class="form-input" placeholder="ej. SMTP Municipal"/></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Tipo</label><select class="form-select"><option>SMTP</option><option>Amazon SES</option><option>SendGrid</option><option>Mailgun</option></select></div>
+        </div>
+        <div class="form-row form-row-3" style="margin-bottom:10px;">
+          <div class="form-group" style="margin:0;"><label class="form-label">Host</label><input class="form-input" placeholder="smtp.ejemplo.com" style="font-family:monospace;font-size:12px;"/></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Puerto</label><input class="form-input" placeholder="587"/></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">TLS</label><select class="form-select"><option>STARTTLS</option><option>SSL/TLS</option><option>Ninguno</option></select></div>
+        </div>
+        <div class="form-row form-row-2" style="margin-bottom:10px;">
+          <div class="form-group" style="margin:0;"><label class="form-label">Usuario</label><input class="form-input" placeholder="correo@entidad.gov.co"/></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Contraseña / API Key</label><input class="form-input" type="password" placeholder="••••••••••"/></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn btn-outline btn-sm">Cancelar</button>
+          <button class="btn btn-outline btn-sm">Probar conexión</button>
+          <button class="btn btn-primary btn-sm">Guardar proveedor</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button class="btn btn-outline btn-sm" onclick="go('cfg-variables')">← Volver a Variables</button>
+        <button class="btn btn-primary" onclick="go('cfg-test')">Continuar a Test →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: CFG - TEST ═══ -->
+  <div class="screen" id="s-cfg-test">
+    <div class="content">
+      <div class="section-hdr">
+        <div><div class="section-title">Paso 6 — Test de envío</div><div class="section-sub">Verifica que todo funciona antes de lanzar una ejecución real</div></div>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title" style="font-size:12.5px;margin-bottom:14px;">Configurar envío de prueba</div>
+        <div class="form-row form-row-2" style="margin-bottom:10px;">
+          <div class="form-group" style="margin:0;"><label class="form-label">Proceso a probar</label><select class="form-select"><option>Cobro persuasivo</option><option>Cobro coactivo</option></select></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Step a probar</label><select class="form-select"><option>Paso 1 · Aviso inicial</option><option>Paso 2 · Primer recordatorio</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email de destino del test</label><input class="form-input" placeholder="tuEmail@entidad.gov.co" value="admin@bogota.gov.co"/></div>
+        <div class="divider-h"></div>
+        <div class="section-title" style="font-size:12px;margin-bottom:10px;color:var(--text2);">Datos de prueba (JSON)</div>
+        <textarea class="form-textarea" rows="5">{"nombre":"Juan Prueba","cedula":"99999999","email":"admin@bogota.gov.co","valor_deuda":450000,"concepto":"Predial 2024","fecha_limite":"2025-06-30","referencia_pago":"REF-TEST-001"}</textarea>
+        <div class="form-hint">Estos datos se usarán para renderizar el template. No se guardan en BD.</div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+          <button class="btn btn-primary">Enviar correo de prueba</button>
+        </div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--ok);border-radius:0 var(--r) var(--r) 0;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="badge badge-ok">Último test exitoso</span>
+          <span style="font-size:11.5px;color:var(--text3);">Hace 10 minutos</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--text2);">Enviado a <b>admin@bogota.gov.co</b> · Proceso: Cobro persuasivo · Paso 1</div>
+        <div style="font-size:11.5px;color:var(--text3);margin-top:3px;">Provider message ID: smtp-test-0042@mailserver.gov.co</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+        <button class="btn btn-outline btn-sm" onclick="go('cfg-proveedores')">← Volver a Proveedores</button>
+        <div class="info-box" style="padding:8px 14px;"><span class="info-box-text" style="font-size:12px;">✓ Configuración completa — ya puedes crear ejecuciones</span></div>
+        <button class="btn btn-primary" onclick="go('ejecuciones')">Ir a Ejecuciones →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: TENANTS ═══ -->
+  <div class="screen" id="s-tenants">
+    <div class="content">
+      <div class="section-hdr">
+        <div><div class="section-title">Tenants</div><div class="section-sub">Entidades municipales registradas en el sistema</div></div>
+        <button class="btn btn-primary btn-sm">+ Nuevo tenant</button>
+      </div>
+      <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="stat-card"><div class="stat-label">Tenants activos</div><div class="stat-val">4</div></div>
+        <div class="stat-card"><div class="stat-label">Total ejecuciones</div><div class="stat-val">38</div></div>
+        <div class="stat-card"><div class="stat-label">Emails este mes</div><div class="stat-val">84,230</div></div>
+      </div>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead><tr><th>Nombre</th><th>Código</th><th>SMTP</th><th>Ejecuciones</th><th>Estado</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="primary">Municipio de Bogotá</td><td style="font-family:monospace;font-size:11.5px;">BOG</td><td><span class="badge badge-ok">Configurado</span></td><td>14</td><td><span class="badge badge-ok">Activo</span></td><td><div class="row-actions"><button class="btn btn-outline btn-sm">Ver detalle</button></div></td></tr>
+            <tr><td class="primary">Municipio de Medellín</td><td style="font-family:monospace;font-size:11.5px;">MED</td><td><span class="badge badge-ok">Configurado</span></td><td>10</td><td><span class="badge badge-ok">Activo</span></td><td><div class="row-actions"><button class="btn btn-outline btn-sm">Ver detalle</button></div></td></tr>
+            <tr><td class="primary">Municipio de Cali</td><td style="font-family:monospace;font-size:11.5px;">CAL</td><td><span class="badge badge-warn">Sin SMTP</span></td><td>0</td><td><span class="badge badge-warn">Pendiente</span></td><td><div class="row-actions"><button class="btn btn-outline btn-sm">Configurar</button></div></td></tr>
+            <tr><td class="primary">Municipio de Barranquilla</td><td style="font-family:monospace;font-size:11.5px;">BAQ</td><td><span class="badge badge-ok">Configurado</span></td><td>14</td><td><span class="badge badge-ok">Activo</span></td><td><div class="row-actions"><button class="btn btn-outline btn-sm">Ver detalle</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="border-left:3px solid var(--p);border-radius:0 var(--r) var(--r) 0;">
+        <div class="section-title" style="font-size:12.5px;margin-bottom:12px;">Nuevo tenant</div>
+        <div class="form-row form-row-2" style="margin-bottom:10px;">
+          <div class="form-group" style="margin:0;"><label class="form-label">Nombre de la entidad</label><input class="form-input" placeholder="ej. Municipio de Manizales"/></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Código único</label><input class="form-input" placeholder="ej. MAN" style="font-family:monospace;"/></div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group" style="margin:0;"><label class="form-label">Email de contacto</label><input class="form-input" placeholder="hacienda@municipio.gov.co"/></div>
+          <div class="form-group" style="margin:0;"><label class="form-label">Estado</label><select class="form-select"><option>Activo</option><option>Inactivo</option></select></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+          <button class="btn btn-outline btn-sm">Cancelar</button>
+          <button class="btn btn-primary btn-sm">Crear tenant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCREEN: SISTEMA ═══ -->
+  <div class="screen" id="s-sistema">
+    <div class="content">
+      <div class="section-hdr" style="margin-bottom:16px;">
+        <div><div class="section-title">Configuración del sistema</div><div class="section-sub">Parámetros globales de NotifyEngine</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+
+        <div class="card">
+          <div class="section-title" style="font-size:12.5px;margin-bottom:12px;">RabbitMQ</div>
+          <div class="form-row form-row-2" style="margin-bottom:10px;">
+            <div class="form-group" style="margin:0;"><label class="form-label">Host</label><input class="form-input" value="rabbitmq.internal" style="font-family:monospace;font-size:12px;"/></div>
+            <div class="form-group" style="margin:0;"><label class="form-label">Puerto</label><input class="form-input" value="5672"/></div>
+          </div>
+          <div class="form-row form-row-2" style="margin-bottom:10px;">
+            <div class="form-group" style="margin:0;"><label class="form-label">Virtual host</label><input class="form-input" value="/notify" style="font-family:monospace;font-size:12px;"/></div>
+            <div class="form-group" style="margin:0;"><label class="form-label">Exchange</label><input class="form-input" value="notifications.direct" style="font-family:monospace;font-size:12px;"/></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="badge badge-ok">Conexión activa</span>
+            <div style="display:flex;gap:8px;"><button class="btn btn-outline btn-sm">Test conexión</button><button class="btn btn-primary btn-sm">Guardar</button></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title" style="font-size:12.5px;margin-bottom:12px;">Reintentos y backoff</div>
+          <div class="form-row form-row-3" style="margin-bottom:10px;">
+            <div class="form-group" style="margin:0;"><label class="form-label">Máx. reintentos</label><input class="form-input" value="3" type="number"/></div>
+            <div class="form-group" style="margin:0;"><label class="form-label">Delay 1er reintento</label><input class="form-input" value="30s"/></div>
+            <div class="form-group" style="margin:0;"><label class="form-label">Delay 2do reintento</label><input class="form-input" value="2min"/></div>
+          </div>
+          <div class="form-hint" style="margin-bottom:10px;">Delay 3er reintento: 10min · Los mensajes fallidos van al DLQ para auditoría</div>
+          <div style="display:flex;justify-content:flex-end;"><button class="btn btn-primary btn-sm">Guardar</button></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title" style="font-size:12.5px;margin-bottom:12px;">Límites de ingesta</div>
+          <div class="form-row form-row-2" style="margin-bottom:10px;">
+            <div class="form-group" style="margin:0;"><label class="form-label">Máx. filas por Excel</label><input class="form-input" value="100000" type="number"/></div>
+            <div class="form-group" style="margin:0;"><label class="form-label">Máx. tamaño archivo (MB)</label><input class="form-input" value="10" type="number"/></div>
+          </div>
+          <div class="form-row form-row-2">
+            <div class="form-group" style="margin:0;"><label class="form-label">Batch size insert</label><input class="form-input" value="500" type="number"/><div class="form-hint">hibernate.jdbc.batch_size</div></div>
+            <div class="form-group" style="margin:0;"><label class="form-label">Batch publish RabbitMQ</label><input class="form-input" value="1000" type="number"/></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:10px;"><button class="btn btn-primary btn-sm">Guardar</button></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title" style="font-size:12.5px;margin-bottom:12px;">Scheduler jobs</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-soft);">
+              <div><div style="font-size:12.5px;font-weight:600;color:var(--text);">Retry scheduler</div><div style="font-size:11.5px;color:var(--text3);">Re-encola recipients con status=RETRY_PENDING cuyo next_scheduled_at ya pasó</div></div>
+              <div style="display:flex;align-items:center;gap:10px;"><input class="form-input" value="*/30 * * * * *" style="width:160px;font-family:monospace;font-size:11.5px;"/><span class="badge badge-ok">Activo</span></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-soft);">
+              <div><div style="font-size:12.5px;font-weight:600;color:var(--text);">Auto-advance scheduler</div><div style="font-size:11.5px;color:var(--text3);">Avanza recipients SENT en modo AUTO cuando delay_hours ha transcurrido</div></div>
+              <div style="display:flex;align-items:center;gap:10px;"><input class="form-input" value="0 */1 * * * *" style="width:160px;font-family:monospace;font-size:11.5px;"/><span class="badge badge-ok">Activo</span></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;">
+              <div><div style="font-size:12.5px;font-weight:600;color:var(--text);">Execution progress updater</div><div style="font-size:11.5px;color:var(--text3);">Actualiza processed_count y failed_count en la tabla execution</div></div>
+              <div style="display:flex;align-items:center;gap:10px;"><input class="form-input" value="*/15 * * * * *" style="width:160px;font-family:monospace;font-size:11.5px;"/><span class="badge badge-ok">Activo</span></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:10px;"><button class="btn btn-primary btn-sm">Guardar</button></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+const pages = {
+  'dashboard':        {title:'Dashboard',       crumb:'Principal <b>/ Dashboard</b>',       screen:'s-dashboard'},
+  'ejecuciones':      {title:'Ejecuciones',     crumb:'Principal <b>/ Ejecuciones</b>',      screen:'s-ejecuciones'},
+  'nueva-ejecucion':  {title:'Nueva ejecución', crumb:'Ejecuciones <b>/ Nueva</b>',          screen:'s-nueva-ejecucion'},
+  'detalle-ejecucion':{title:'Detalle',         crumb:'Ejecuciones <b>/ Cobro persuasivo Jun 2025</b>', screen:'s-detalle-ejecucion'},
+  'cfg-procesos':     {title:'Procesos',        crumb:'Configuración <b>/ Paso 1 · Procesos</b>',  screen:'s-cfg-procesos'},
+  'cfg-pasos':        {title:'Pasos',           crumb:'Configuración <b>/ Paso 2 · Pasos</b>',     screen:'s-cfg-pasos'},
+  'cfg-plantillas':   {title:'Plantillas',      crumb:'Configuración <b>/ Paso 3 · Plantillas</b>',screen:'s-cfg-plantillas'},
+  'cfg-variables':    {title:'Variables',       crumb:'Configuración <b>/ Paso 4 · Variables</b>', screen:'s-cfg-variables'},
+  'cfg-proveedores':  {title:'Proveedores SMTP',crumb:'Configuración <b>/ Paso 5 · SMTP</b>',     screen:'s-cfg-proveedores'},
+  'cfg-test':         {title:'Test de envío',   crumb:'Configuración <b>/ Paso 6 · Test</b>',     screen:'s-cfg-test'},
+  'tenants':          {title:'Tenants',         crumb:'Sistema <b>/ Tenants</b>',                  screen:'s-tenants'},
+  'sistema':          {title:'Configuración sistema', crumb:'Sistema <b>/ Configuración</b>',      screen:'s-sistema'},
+};
+
+const cfgSteps = ['cfg-procesos','cfg-pasos','cfg-plantillas','cfg-variables','cfg-proveedores','cfg-test'];
+const cfgNavIds = ['nav-procesos','nav-pasos','nav-plantillas','nav-variables','nav-proveedores','nav-test'];
+let currentCfgStep = 2; // plantillas active, 0-indexed
+
+function go(page) {
+  const p = pages[page];
+  if (!p) return;
+  document.getElementById('page-title').textContent = p.title;
+  document.getElementById('breadcrumb').innerHTML = p.crumb;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(p.screen).classList.add('active');
+
+  // update sidebar active
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  document.querySelectorAll('.config-step-item').forEach(i => i.classList.remove('active'));
+
+  if (cfgSteps.includes(page)) {
+    const idx = cfgSteps.indexOf(page);
+    cfgNavIds.forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.classList.remove('active','done');
+      if (i < idx) el.classList.add('done');
+      else if (i === idx) el.classList.add('active');
+      // update num
+      const num = el.querySelector('.config-step-num');
+      if (i < idx) num.textContent = '✓';
+      else num.textContent = i + 1;
+    });
+  } else if (page === 'dashboard') {
+    document.querySelectorAll('.sb-item')[0].classList.add('active');
+  } else if (page === 'ejecuciones' || page === 'nueva-ejecucion' || page === 'detalle-ejecucion') {
+    document.querySelectorAll('.sb-item')[1].classList.add('active');
+  } else if (page === 'tenants') {
+    document.querySelectorAll('.sb-item')[2].classList.add('active');
+  } else if (page === 'sistema') {
+    document.querySelectorAll('.sb-item')[3].classList.add('active');
+  }
+}
+
+go('cfg-plantillas');
+</script>
+</body>
+</html>
